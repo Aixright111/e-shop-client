@@ -1,24 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Home from './components/Home';
+import Login from './components/Login';
+import Register from './components/Register';
+import User from './components/User';
+import Products from './components/Products';
+import ProductDetail from './components/ProductDetail';
+import AddProduct from './components/AddProduct';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        {/* 主页 */}
+        <Route path="/" element={<Home />} />
+        {/* 商品列表页 */}
+        <Route path="/products" element={<Products />} />
+        <Route path="/product/:id" element={<ProductDetail />} />
+        {/* 登录页 */}
+        <Route path="/user/login" element={<Login />} />
+        {/* 注册页 */}
+        <Route path="/user/register" element={<Register />} />
+        {/* 用户信息页 */}
+        <Route path="/user" element={<User />} />
+        {/* 上架商品页 */}
+        <Route path="/product/add" element={<AddProduct />} />
+      </Routes>
+    </Router>
   );
 }
 
