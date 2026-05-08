@@ -115,7 +115,43 @@
   font-size: 1rem;
   color: #666;
   line-height: 1.7;
-  margin: 0 0 32px;
+  margin: 0 0 24px;
+}
+
+.detail-seller {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+.seller-label {
+  font-size: 0.8rem;
+  color: #999;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.seller-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.seller-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e0e0e0;
+  background: #f0f0f0;
+}
+
+.seller-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
 }
 
 .detail-price {

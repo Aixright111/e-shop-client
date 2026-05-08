@@ -51,3 +51,21 @@ export async function getUserInfoApi(token) {
   });
   return res.json();
 }
+
+/**
+ * 更新用户信息
+ * @param {Object} userData - 要更新的用户数据 { username, email, avatarUrl }
+ * @param {string} token - 认证令牌
+ * @returns {Promise} - 返回 { code, message, data } 格式的响应
+ */
+export async function updateUserApi(userData, token) {
+  const res = await fetch(`${BASE_URL}/update`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify(userData),
+  });
+  return res.json();
+}

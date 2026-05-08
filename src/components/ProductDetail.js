@@ -72,6 +72,19 @@ function ProductDetail() {
             <div className="detail-info">
               <h2 className="detail-name">{product.name}</h2>
               <p className="detail-desc">{product.description}</p>
+
+              <div className="detail-seller">
+                <span className="seller-label">卖家信息</span>
+                <div className="seller-info">
+                  <img
+                    src={product.userVO?.avatarUrl || `https://api.dicebear.com/7.x/adventurer/svg?seed=${product.userVO?.username || 'user'}`}
+                    alt="卖家头像"
+                    className="seller-avatar"
+                  />
+                  <span className="seller-name">{product.userVO?.username || product.userName || '未知'}</span>
+                </div>
+              </div>
+
               <div className="detail-price">¥{product.price}</div>
               <div className="detail-actions">
                 <button className="detail-cart-btn" onClick={addToCart}>
