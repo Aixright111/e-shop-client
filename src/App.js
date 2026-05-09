@@ -6,6 +6,7 @@ import User from './components/User';
 import Products from './components/Products';
 import ProductDetail from './components/ProductDetail';
 import AddProduct from './components/AddProduct';
+import MessagesBox from './components/MessagesBox';
 
 function App() {
   return (
@@ -24,6 +25,8 @@ function App() {
         <Route path="/user" element={<User />} />
         {/* 上架商品页 */}
         <Route path="/product/add" element={<AddProduct />} />
+        {/* 消息盒子 */}
+        <Route path="/messages" element={<MessagesBox />} />
       </Routes>
     </Router>
   );

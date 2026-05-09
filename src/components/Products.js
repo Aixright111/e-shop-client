@@ -7,7 +7,6 @@ import './Products.css';
 function Products() {
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState([]);
   const [currentPage, setCurrentPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -25,8 +24,18 @@ function Products() {
     try {
       const res = await getProductsApi(page, PAGE_SIZE);
       if (res.code === 0 && res.data) {
-        setProducts(res.data.items || []);
-        setTotalPages(Math.ceil((res.data.total || 0) / PAGE_SIZE));
+        const items = res.data.items || [];
+        const total = res.data.total || 0;
+        const pages = Math.ceil(total / PAGE_SIZE);
+
+        // 当前页无数据但总数据量不为 0，说明当前页已失效，自动跳回第一页
+        if (items.length === 0 && page > 0 && total > 0) {
+          setCurrentPage(0);
+          return;
+        }
+
+        setProducts(items);
+        setTotalPages(pages);
       } else {
         setError(res.message || '获取商品列表失败');
       }
@@ -37,9 +46,8 @@ function Products() {
     }
   };
 
-  const addToCart = (product) => {
-    setCart([...cart, product]);
-    alert(`已添加 "${product.name}" 到购物车！`);
+  const handleBuy = (product) => {
+    navigate(`/product/${product.id}`);
   };
 
   const handlePrevPage = () => {
@@ -73,7 +81,6 @@ function Products() {
             <h1>商品列表</h1>
             <p className="products-banner-sub">发现你喜欢的商品</p>
           </div>
-          <p className="cart-count">购物车: {cart.length} 件商品</p>
         </div>
       </div>
       <div className="products-content">
@@ -105,15 +112,15 @@ function Products() {
               {products.map((product) => (
                 <div key={product.id} className="product-card" onClick={() => navigate(`/product/${product.id}`)}>
                   <div className="product-image-wrapper">
-                    <img src={product.image || product.imageUrl} alt={product.name} className="product-image" />
+                    <img src={product.image || product.imageUrl} alt={product.name} className="product-image" loading="lazy" />
                   </div>
                   <div className="product-info">
                     <h3 className="product-name">{product.name}</h3>
                     <p className="product-description">{product.description}</p>
                     <div className="product-footer">
                       <span className="product-price">{product.price}</span>
-                      <button className="add-cart-btn" onClick={(e) => { e.stopPropagation(); addToCart(product); }}>
-                        加入购物车
+                      <button className="buy-btn" onClick={(e) => { e.stopPropagation(); handleBuy(product); }}>
+                        购买
                       </button>
                     </div>
                   </div>

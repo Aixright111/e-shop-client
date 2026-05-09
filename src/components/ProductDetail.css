@@ -169,7 +169,7 @@
   gap: 16px;
 }
 
-.detail-cart-btn {
+.detail-buy-btn {
   padding: 14px 40px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
@@ -181,7 +181,7 @@
   transition: all 0.2s ease;
 }
 
-.detail-cart-btn:hover {
+.detail-buy-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(102, 126, 234, 0.35);
 }

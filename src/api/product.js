@@ -46,7 +46,7 @@ export async function getProductsApi(page = 0, size = 10) {
   const res = await fetch(`${BASE_URL}/list`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ pageNum: page, pageSize: size }),
+    body: JSON.stringify({ pageNum: page + 1, pageSize: size }),
   });
   return res.json();
 }

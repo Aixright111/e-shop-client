@@ -60,6 +60,9 @@ function Navbar() {
       <div className="navbar-links">
         {isLoggedIn ? (
           <>
+            <span className="navbar-link" onClick={() => navigate('/messages')}>
+              消息
+            </span>
             <span className="navbar-add-product" onClick={() => navigate('/product/add')}>
               上架商品
             </span>

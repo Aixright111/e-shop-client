@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
+import ChatDialog from './ChatDialog';
 import { getProductDetailApi } from '../api/product';
 import './ProductDetail.css';
 
@@ -10,6 +11,8 @@ function ProductDetail() {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showChat, setShowChat] = useState(false);
+  const [sellerId, setSellerId] = useState(null);
 
   useEffect(() => {
     fetchDetail();
@@ -22,6 +25,7 @@ function ProductDetail() {
       const res = await getProductDetailApi(id);
       if (res.code === 0 && res.data) {
         setProduct(res.data);
+        setSellerId(res.data.userVO?.id || res.data.userId);
       } else {
         setError(res.message || '获取商品详情失败');
       }
@@ -32,13 +36,36 @@ function ProductDetail() {
     }
   };
 
-  const addToCart = () => {
-    alert(`已添加 "${product.name}" 到购物车！`);
+  const handleBuy = () => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      navigate('/user/login');
+      return;
+    }
+    if (!sellerId) {
+      alert('无法获取卖家信息');
+      return;
+    }
+    const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+    if (currentUser.id === sellerId) {
+      alert('这是您自己的商品');
+      return;
+    }
+    setShowChat(true);
   };
 
   return (
     <div className="detail-container">
       <Navbar />
+      {showChat && sellerId && (
+        <ChatDialog
+          product={product}
+          sellerId={sellerId}
+          sellerName={product?.userVO?.username || product?.userName}
+          sellerAvatar={product?.userVO?.avatarUrl}
+          onClose={() => setShowChat(false)}
+        />
+      )}
       <div className="detail-banner">
         <div className="detail-banner-inner">
           <h1>商品详情</h1>
@@ -87,8 +114,8 @@ function ProductDetail() {
 
               <div className="detail-price">¥{product.price}</div>
               <div className="detail-actions">
-                <button className="detail-cart-btn" onClick={addToCart}>
-                  加入购物车
+                <button className="detail-buy-btn" onClick={handleBuy}>
+                  立即购买
                 </button>
               </div>
             </div>
